@@ -1,11 +1,17 @@
 #!/usr/bin/env bash
 # Checks that connection settings in the caller's shell cannot send the checks, which drop
 # and create tables, to another server (a bug this repository had).
-# Run through scripts/with-postgres.sh: the server it starts stands in for a developer's own,
-# and each case below starts a second one the way a developer would.
+# A first throwaway server stands in for a developer's own, and each case below starts a
+# second one the way a developer would.
 set -euo pipefail
 
 dir="$(cd "$(dirname "$0")/.." && pwd)"
+
+# The setup below drops a database, so a direct run must never use the caller's own connection.
+if [ "${1-}" != --on-throwaway-server ]; then
+  exec bash "$dir/scripts/with-postgres.sh" bash "$dir/tests/caller_settings.sh" --on-throwaway-server
+fi
+
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
