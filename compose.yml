@@ -10,10 +10,10 @@ services:
     environment:
       - POSTGRES_DB=postgres
       - POSTGRES_USER=nicholas
-      - POSTGRES_PASSWORD=p@ssw0rd123
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
     volumes:
       - ./init.sql:/docker-entrypoint-initdb.d/init.sql
     ports:
-      - 9998:5432
+      - 127.0.0.1:9998:5432
     networks:
       - dcp
