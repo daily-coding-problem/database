@@ -1,7 +1,8 @@
 -- Checks that a visitor role cannot read or write the five subscriber tables,
--- while the connecting owner role still can. Run after init.sql on an empty
--- database. The visitor grants below mirror the defaults Supabase gives its
--- anon role, so a missing row policy is what the checks exercise.
+-- while the connecting owner role still can, and cannot add a scheduled job, a
+-- problem or a study plan (both bugs this repository had). Run after init.sql
+-- on an empty database. The visitor grants below mirror the defaults Supabase
+-- gives its anon role, so a missing row policy is what the checks exercise.
 
 DO $$
 BEGIN
@@ -11,11 +12,12 @@ BEGIN
 END
 $$;
 
-GRANT USAGE ON SCHEMA public TO visitor;
+GRANT USAGE ON SCHEMA public, leetcode TO visitor;
 GRANT SELECT, INSERT, UPDATE, DELETE ON
-    users, user_subscriptions, user_study_plans, user_study_plan_problems, user_seen_problems
+    users, user_subscriptions, user_study_plans, user_study_plan_problems, user_seen_problems,
+    cron_jobs, leetcode.problems, leetcode.study_plans, leetcode.study_plan_problems
     TO visitor;
-GRANT USAGE ON ALL SEQUENCES IN SCHEMA public TO visitor;
+GRANT USAGE ON ALL SEQUENCES IN SCHEMA public, leetcode TO visitor;
 
 -- Made-up records only.
 INSERT INTO leetcode.study_plans (slug, name, expected_number_of_problems, description)
@@ -54,6 +56,7 @@ DECLARE
     subscriber_tables TEXT[] := ARRAY['users', 'user_subscriptions', 'user_study_plans',
                                       'user_study_plan_problems', 'user_seen_problems'];
     t TEXT;
+    stmt TEXT;
     n INTEGER;
     rls BOOLEAN;
     denied BOOLEAN;
@@ -147,6 +150,34 @@ BEGIN
         RAISE EXCEPTION 'visitor inserted into user_seen_problems';
     END IF;
     RAISE NOTICE 'PASS visitor cannot insert into user_seen_problems';
+
+    -- Visitor: no new scheduled job, problem or study plan. The job is a second, switched-on
+    -- daily mailing; the last row links the seeded plan and problem, which are not linked yet.
+    FOR t, stmt IN VALUES
+        ('cron_jobs',
+         $sql$INSERT INTO cron_jobs (name, description, schedule, enabled)
+              VALUES ('Send Daily Coding Problems', 'Made-up job', '0 0 0 * * ?', TRUE)$sql$),
+        ('leetcode.problems',
+         $sql$INSERT INTO leetcode.problems (question_id, title, slug, difficulty)
+              VALUES (9002, 'Made-up visitor problem', 'made-up-visitor-problem', 'Easy')$sql$),
+        ('leetcode.study_plans',
+         $sql$INSERT INTO leetcode.study_plans (slug, name, expected_number_of_problems, description)
+              VALUES ('made-up-visitor-plan', 'Made-up visitor plan', 1, 'Test data')$sql$),
+        ('leetcode.study_plan_problems',
+         format('INSERT INTO leetcode.study_plan_problems (study_plan_id, problem_id, category_name)
+                 VALUES (%s, %s, %L)', plan_id, pid, 'Made-up category'))
+    LOOP
+        denied := FALSE;
+        BEGIN
+            EXECUTE stmt;
+        EXCEPTION WHEN insufficient_privilege THEN
+            denied := TRUE;
+        END;
+        IF NOT denied THEN
+            RAISE EXCEPTION 'visitor inserted into %', t;
+        END IF;
+        RAISE NOTICE 'PASS visitor cannot insert into %', t;
+    END LOOP;
 
     RESET ROLE;
 END
