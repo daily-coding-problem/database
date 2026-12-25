@@ -29,6 +29,15 @@ Start the docker container (it publishes port 9998 on 127.0.0.1 only):
 docker compose down -v && docker compose up
 ```
 
+## Tests
+
+The checks use a throwaway PostgreSQL 17 that listens on 127.0.0.1 and is deleted afterwards. They need
+[Flox](https://flox.dev) and [Bellows](https://github.com/cinderwood-labs/bellows). After committing, run:
+
+```bash
+bellows verify --repository daily-coding-problem/database --base origin/main --profile local
+```
+
 ## License
 
 This project is ©, Nicholas Adamou.
