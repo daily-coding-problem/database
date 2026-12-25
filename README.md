@@ -17,7 +17,13 @@ Create the docker network `DCP`:
 docker network create dcp
 ```
 
-Start the docker container:
+Create a `.env` file next to `compose.yml` with the database password (it is not committed):
+
+```bash
+POSTGRES_PASSWORD=<choose a password>
+```
+
+Start the docker container (it publishes port 9998 on 127.0.0.1 only):
 
 ```bash
 docker compose down -v && docker compose up

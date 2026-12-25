@@ -162,26 +162,10 @@ ALTER TABLE cron_jobs ENABLE ROW LEVEL SECURITY;
 CREATE POLICY select_problems ON leetcode.problems FOR SELECT USING (TRUE);
 CREATE POLICY select_study_plans ON leetcode.study_plans FOR SELECT USING (TRUE);
 CREATE POLICY select_study_plan_problems ON leetcode.study_plan_problems FOR SELECT USING (TRUE);
-CREATE POLICY select_users ON users FOR SELECT USING (TRUE);
-CREATE POLICY select_user_subscriptions ON user_subscriptions FOR SELECT USING (TRUE);
-CREATE POLICY select_user_study_plans ON user_study_plans FOR SELECT USING (TRUE);
-CREATE POLICY select_user_study_plan_problems ON user_study_plan_problems FOR SELECT USING (TRUE);
-CREATE POLICY select_user_seen_problems ON user_seen_problems FOR SELECT USING (TRUE);
 CREATE POLICY select_cron_jobs ON cron_jobs FOR SELECT USING (TRUE);
-CREATE POLICY select_all_problem_companies ON public.problem_companies FOR SELECT USING (true);
-CREATE POLICY select_all_problem_topics ON public.problem_topics FOR SELECT USING (true);
-CREATE POLICY select_all_problem_hints ON public.problem_hints FOR SELECT USING (true);
 
 -- Add policies for Insert
 CREATE POLICY insert_problems ON leetcode.problems FOR INSERT WITH CHECK (TRUE);
 CREATE POLICY insert_study_plans ON leetcode.study_plans FOR INSERT WITH CHECK (TRUE);
 CREATE POLICY insert_study_plan_problems ON leetcode.study_plan_problems FOR INSERT WITH CHECK (TRUE);
-CREATE POLICY insert_users ON users FOR INSERT WITH CHECK (TRUE);
-CREATE POLICY insert_user_subscriptions ON user_subscriptions FOR INSERT WITH CHECK (TRUE);
-CREATE POLICY insert_user_study_plans ON user_study_plans FOR INSERT WITH CHECK (TRUE);
-CREATE POLICY insert_user_study_plan_problems ON user_study_plan_problems FOR INSERT WITH CHECK (TRUE);
-CREATE POLICY insert_user_seen_problems ON user_seen_problems FOR INSERT WITH CHECK (TRUE);
 CREATE POLICY insert_cron_jobs ON cron_jobs FOR INSERT WITH CHECK (TRUE);
-CREATE POLICY insert_all_problem_companies ON public.problem_companies FOR INSERT WITH CHECK (true);
-CREATE POLICY insert_all_problem_topics ON public.problem_topics FOR INSERT WITH CHECK (true);
-CREATE POLICY insert_all_problem_hints ON public.problem_hints FOR INSERT WITH CHECK (true);
