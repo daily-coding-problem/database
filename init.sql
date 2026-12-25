@@ -166,8 +166,6 @@ CREATE POLICY select_study_plans ON leetcode.study_plans FOR SELECT USING (TRUE)
 CREATE POLICY select_study_plan_problems ON leetcode.study_plan_problems FOR SELECT USING (TRUE);
 CREATE POLICY select_cron_jobs ON cron_jobs FOR SELECT USING (TRUE);
 
--- Add policies for Insert
-CREATE POLICY insert_problems ON leetcode.problems FOR INSERT WITH CHECK (TRUE);
-CREATE POLICY insert_study_plans ON leetcode.study_plans FOR INSERT WITH CHECK (TRUE);
-CREATE POLICY insert_study_plan_problems ON leetcode.study_plan_problems FOR INSERT WITH CHECK (TRUE);
-CREATE POLICY insert_cron_jobs ON cron_jobs FOR INSERT WITH CHECK (TRUE);
+-- There are no insert policies on purpose. A hosted database can grant its visitor roles these
+-- tables, and row level security then still refuses their inserts. It does not apply to the
+-- tables' owner, which the services connect as.
