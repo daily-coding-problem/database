@@ -1,0 +1,15 @@
+# Local checks, run natively through this repository's Flox environment with Bellows
+# (https://github.com/cinderwood-labs/bellows). There are no hosted workflows.
+# Before each push: bellows verify --repository daily-coding-problem/database --base origin/main --profile local
+version: 1
+
+secrets:
+  mode: none
+
+profiles:
+  local:
+    executor: flox
+    checks:
+      schema:
+        # Starts a throwaway PostgreSQL 17 on 127.0.0.1, loads init.sql and runs the visitor access checks.
+        argv: [bash, scripts/with-postgres.sh, bash, tests/run.sh]

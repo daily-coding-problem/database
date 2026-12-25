@@ -1,0 +1,9 @@
+schema-version = "1.19.0"
+
+[install]
+git.pkg-path = "git"
+postgresql.pkg-path = "postgresql_17"
+postgresql.pkg-group = "postgres"
+
+[options]
+systems = ["aarch64-darwin", "aarch64-linux", "x86_64-linux"]
