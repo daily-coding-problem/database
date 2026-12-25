@@ -13,3 +13,6 @@ profiles:
       schema:
         # Starts a throwaway PostgreSQL 17 on 127.0.0.1, loads init.sql and runs the visitor access checks.
         argv: [bash, scripts/with-postgres.sh, bash, tests/run.sh]
+      caller-settings:
+        # A second throwaway server stands in for a developer's own and must keep its tables.
+        argv: [bash, scripts/with-postgres.sh, bash, tests/caller_settings.sh]
