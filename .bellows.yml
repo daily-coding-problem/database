@@ -11,7 +11,7 @@ profiles:
     executor: flox
     checks:
       schema:
-        # Starts a throwaway PostgreSQL 17 on 127.0.0.1, loads init.sql and runs the visitor access checks.
+        # Starts a throwaway PostgreSQL 17 on 127.0.0.1, loads init.sql and checks its scheduled jobs and visitor access.
         argv: [bash, scripts/with-postgres.sh, bash, tests/run.sh]
       caller-settings:
         # Starts a throwaway server that stands in for a developer's own and must keep its tables.
