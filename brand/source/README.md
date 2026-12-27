@@ -14,5 +14,5 @@ The PostgreSQL it starts is a throwaway that listens on 127.0.0.1 only.
 The window shows each table's name and column list. Default values and the
 sections below the columns are left out.
 
-The Geist and Geist Mono fonts in `assets/` are under the SIL Open Font License, in
-`assets/OFL.txt`.
+The Geist Mono and Libre Franklin fonts in `assets/` are under the SIL Open Font License, in
+`assets/OFL.txt` and `assets/LibreFranklin-OFL.txt`.
